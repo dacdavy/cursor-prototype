@@ -1,50 +1,310 @@
 .container {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 2rem;
+  padding: 3rem 2rem;
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.container * {
+  cursor: none;
+}
+
+.card,
+.card * {
+  cursor: pointer;
+}
+
+.cursorHearts {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease-out;
+  mix-blend-mode: screen;
+  opacity: 0.8;
+}
+
+/* Pixelated texture overlay */
+.container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.03) 2px,
+      rgba(0, 0, 0, 0.03) 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.03) 2px,
+      rgba(0, 0, 0, 0.03) 4px
+    );
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.5;
 }
 
 .header {
-  margin-bottom: 2rem;
+  margin-bottom: 3rem;
+  text-align: center;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+  position: relative;
 }
 
 .header h1 {
-  font-size: 2.5rem;
-  font-weight: 700;
+  font-size: clamp(3.5rem, 8vw, 6rem);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  position: relative;
+  text-rendering: optimizeSpeed;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.header h1 .letter {
+  display: inline-block;
+  background: linear-gradient(
+    135deg,
+    #00ff88 0%,
+    #00ffaa 25%,
+    #88ff00 50%,
+    #00ff88 75%,
+    #00ffcc 100%
+  );
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: textShimmer 3s ease infinite;
+  filter: drop-shadow(0 0 8px rgba(0, 255, 136, 0.8));
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: center;
+}
+
+.header h1 .letter:hover {
+  transform: scale(1.3) translateY(-8px);
+  filter: drop-shadow(0 0 20px rgba(255, 0, 150, 1)) 
+          drop-shadow(0 0 30px rgba(0, 255, 255, 0.8))
+          drop-shadow(0 0 40px rgba(255, 255, 0, 0.6));
+  background: linear-gradient(
+    135deg,
+    #ff0080 0%,
+    #ff4000 14%,
+    #ff8000 28%,
+    #ffbf00 42%,
+    #80ff00 57%,
+    #00ff80 71%,
+    #00bfff 85%,
+    #8000ff 100%
+  );
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: rainbowShimmer 1.5s ease infinite;
+  z-index: 10;
+  position: relative;
+}
+
+/* Random rotation angles for each letter on hover */
+.header h1 .letter:nth-child(1):hover { transform: scale(1.3) translateY(-8px) rotate(-8deg); }
+.header h1 .letter:nth-child(2):hover { transform: scale(1.3) translateY(-8px) rotate(12deg); }
+.header h1 .letter:nth-child(3):hover { transform: scale(1.3) translateY(-8px) rotate(-5deg); }
+.header h1 .letter:nth-child(4):hover { transform: scale(1.3) translateY(-8px) rotate(15deg); }
+.header h1 .letter:nth-child(5):hover { transform: scale(1.3) translateY(-8px) rotate(-12deg); }
+.header h1 .letter:nth-child(6):hover { transform: scale(1.3) translateY(-8px) rotate(7deg); }
+.header h1 .letter:nth-child(7):hover { transform: scale(1.3) translateY(-8px) rotate(-10deg); }
+.header h1 .letter:nth-child(8):hover { transform: scale(1.3) translateY(-8px) rotate(9deg); }
+.header h1 .letter:nth-child(9):hover { transform: scale(1.3) translateY(-8px) rotate(-6deg); }
+.header h1 .letter:nth-child(10):hover { transform: scale(1.3) translateY(-8px) rotate(11deg); }
+.header h1 .letter:nth-child(11):hover { transform: scale(1.3) translateY(-8px) rotate(-9deg); }
+.header h1 .letter:nth-child(12):hover { transform: scale(1.3) translateY(-8px) rotate(13deg); }
+.header h1 .letter:nth-child(13):hover { transform: scale(1.3) translateY(-8px) rotate(-7deg); }
+.header h1 .letter:nth-child(14):hover { transform: scale(1.3) translateY(-8px) rotate(8deg); }
+.header h1 .letter:nth-child(15):hover { transform: scale(1.3) translateY(-8px) rotate(-11deg); }
+.header h1 .letter:nth-child(16):hover { transform: scale(1.3) translateY(-8px) rotate(10deg); }
+.header h1 .letter:nth-child(17):hover { transform: scale(1.3) translateY(-8px) rotate(-14deg); }
+.header h1 .letter:nth-child(18):hover { transform: scale(1.3) translateY(-8px) rotate(6deg); }
+.header h1 .letter:nth-child(19):hover { transform: scale(1.3) translateY(-8px) rotate(-13deg); }
+.header h1 .letter:nth-child(20):hover { transform: scale(1.3) translateY(-8px) rotate(14deg); }
+
+@keyframes rainbowShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes textShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: 1fr;
   gap: 2rem;
-  margin-top: 2rem;
+  margin-top: 3rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .card {
-  padding: 1.5rem;
-  border-radius: var(--border-radius);
-  background: rgba(0, 0, 0, 0.02);
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  transition: all 0.2s ease;
+  padding: 2rem;
+  border-radius: 20px;
+  background: 
+    repeating-linear-gradient(
+      45deg,
+      rgba(0, 0, 0, 0.4) 0px,
+      rgba(0, 0, 0, 0.45) 1px,
+      rgba(0, 0, 0, 0.4) 2px
+    ),
+    linear-gradient(
+      135deg,
+      rgba(0, 255, 136, 0.1) 0%,
+      rgba(0, 255, 200, 0.1) 50%,
+      rgba(136, 255, 0, 0.1) 100%
+    );
+  border: 4px solid #00ff88;
+  border-style: solid;
+  transition: transform 0.1s ease-out, box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), background 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   text-decoration: none;
-  color: inherit;
+  color: #ffffff;
   cursor: pointer;
   display: block;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(20px);
+  box-shadow: 
+    0 0 0 2px #00ffaa,
+    0 0 0 4px #00ff88,
+    0 0 30px rgba(0, 255, 136, 0.4),
+    0 0 60px rgba(0, 255, 200, 0.3),
+    inset 0 0 30px rgba(0, 255, 136, 0.1);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Chrome/metallic reflection effect (Y2K) */
+.card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 20%,
+    rgba(0, 255, 136, 0.4) 40%,
+    rgba(255, 255, 255, 0.6) 50%,
+    rgba(0, 255, 200, 0.4) 60%,
+    transparent 80%
+  );
+  transform: rotate(45deg);
+  transition: all 0.6s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.card:hover::before {
+  opacity: 1;
+  animation: chromeShine 1.5s ease;
+}
+
+@keyframes chromeShine {
+  0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+  100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
 }
 
 .card:hover {
-  background: rgba(0, 0, 0, 0.04);
-  transform: translateY(-2px);
+  transform: translateY(-4px) rotate(2deg);
+  box-shadow: 
+    0 0 0 2px #00ffaa,
+    0 0 0 4px #00ff88,
+    0 0 0 6px #88ff00,
+    0 0 50px rgba(0, 255, 136, 0.8),
+    0 0 100px rgba(0, 255, 200, 0.6),
+    0 0 150px rgba(136, 255, 0, 0.4),
+    inset 0 0 40px rgba(0, 255, 136, 0.2);
+  border-color: #88ff00;
+  background: 
+    repeating-linear-gradient(
+      45deg,
+      rgba(0, 0, 0, 0.5) 0px,
+      rgba(0, 0, 0, 0.55) 1px,
+      rgba(0, 0, 0, 0.5) 2px
+    ),
+    linear-gradient(
+      135deg,
+      rgba(0, 255, 136, 0.2) 0%,
+      rgba(0, 255, 200, 0.2) 50%,
+      rgba(136, 255, 0, 0.2) 100%
+    );
 }
 
+/* Hover effects (transform is handled inline for magnetic effect) */
+
 .card h3 {
-  margin-bottom: 0.5rem;
-  font-size: 1.25rem;
-  font-weight: 600;
+  margin-bottom: 0.75rem;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #00ff88;
+  letter-spacing: 0.1em;
+  position: relative;
+  z-index: 1;
+  text-transform: uppercase;
+  text-shadow: 
+    0 0 10px rgba(0, 255, 136, 0.8),
+    0 0 20px rgba(0, 255, 136, 0.5),
+    2px 2px 0px rgba(0, 255, 200, 0.5);
+  font-family: 'Courier New', monospace;
+  text-rendering: optimizeSpeed;
 }
 
 .card p {
-  font-size: 0.9rem;
-  opacity: 0.8;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.95);
   line-height: 1.6;
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 0 5px rgba(0, 255, 136, 0.6);
+  font-family: 'Courier New', monospace;
+}
+
+/* Add segmented box indicator (Y2K UI element) */
+.card::after {
+  content: '▶';
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  color: #00ff88;
+  font-size: 1.5rem;
+  text-shadow: 0 0 10px rgba(0, 255, 136, 0.8);
+  opacity: 0.7;
+  transition: all 0.3s ease;
+}
+
+.card:hover::after {
+  opacity: 1;
+  transform: translateX(4px);
+  color: #88ff00;
 } 
