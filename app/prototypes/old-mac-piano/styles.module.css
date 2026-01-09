@@ -1,0 +1,231 @@
+.container {
+  min-height: 100vh;
+  background: #C0C0C0;
+  background-image: 
+    repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px),
+    repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Chicago', 'Geneva', 'Monaco', monospace;
+}
+
+.backButton {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.5rem 1rem;
+  background: #E6E6D4;
+  border: 2px solid;
+  border-color: #FFFFFF #808080 #808080 #FFFFFF;
+  box-shadow: 
+    inset -1px -1px 0 #000000,
+    inset 1px 1px 0 #FFFFFF;
+  color: #000000;
+  text-decoration: none;
+  font-family: 'Chicago', 'Geneva', 'Monaco', monospace;
+  font-size: 0.875rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.backButton:active {
+  border-color: #808080 #FFFFFF #FFFFFF #808080;
+  box-shadow: 
+    inset 1px 1px 0 #000000,
+    inset -1px -1px 0 #FFFFFF;
+}
+
+.window {
+  width: 100%;
+  max-width: 900px;
+  background: transparent;
+}
+
+.windowBar {
+  background: linear-gradient(to bottom, #E6E6D4 0%, #D4D4C4 100%);
+  border-bottom: 1px solid #808080;
+  padding: 0.25rem 0.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: default;
+  user-select: none;
+}
+
+.windowTitle {
+  font-weight: bold;
+  font-size: 0.75rem;
+  color: #000000;
+  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.windowControls {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.closeButton,
+.minimizeButton,
+.zoomButton {
+  width: 12px;
+  height: 12px;
+  border: 1px solid #808080;
+  background: #E6E6D4;
+  cursor: pointer;
+  font-size: 0.5rem;
+  line-height: 1;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 
+    inset -1px -1px 0 #000000,
+    inset 1px 1px 0 #FFFFFF;
+}
+
+.closeButton:active,
+.minimizeButton:active,
+.zoomButton:active {
+  box-shadow: 
+    inset 1px 1px 0 #000000,
+    inset -1px -1px 0 #FFFFFF;
+}
+
+.windowContent {
+  background: transparent;
+  padding: 1.5rem;
+  min-height: 400px;
+}
+
+.pianoContainer {
+  position: relative;
+  background: transparent;
+  border: 2px solid;
+  border-color: #808080 #FFFFFF #FFFFFF #808080;
+  box-shadow: 
+    inset 1px 1px 0 #000000,
+    inset -1px -1px 0 #FFFFFF;
+  padding: 1.5rem;
+  border-radius: 12px;
+}
+
+.pianoKeys {
+  display: flex;
+  gap: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.whiteKey {
+  flex: 1;
+  height: 200px;
+  background: #FFFFFF;
+  border: 1px solid #808080;
+  border-right: none;
+  cursor: pointer;
+  position: relative;
+  box-shadow: 
+    inset -1px -1px 0 #000000,
+    inset 1px 1px 0 #FFFFFF;
+  transition: background 0.05s;
+  user-select: none;
+}
+
+.whiteKey:first-child {
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+}
+
+.whiteKey:last-child {
+  border-right: 1px solid #808080;
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+.whiteKey:hover {
+  background: #F5F5F5;
+}
+
+.whiteKey.keyPressed {
+  background: #D4D4C4;
+  box-shadow: 
+    inset 1px 1px 0 #000000,
+    inset -1px -1px 0 #FFFFFF;
+}
+
+.whiteKey:active {
+  background: #C0C0C0;
+  box-shadow: 
+    inset 1px 1px 0 #000000,
+    inset -1px -1px 0 #FFFFFF;
+}
+
+.blackKeysContainer {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  right: 1.5rem;
+  height: 120px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.blackKey {
+  position: absolute;
+  width: 30px;
+  height: 120px;
+  background: #000000;
+  border: 1px solid #000000;
+  cursor: pointer;
+  box-shadow: 
+    inset -1px -1px 0 #404040,
+    inset 1px 1px 0 #000000,
+    0 2px 4px rgba(0, 0, 0, 0.3);
+  pointer-events: all;
+  transition: background 0.05s;
+  user-select: none;
+}
+
+.blackKey:hover {
+  background: #1a1a1a;
+}
+
+.blackKey.keyPressed {
+  background: #404040;
+  box-shadow: 
+    inset 1px 1px 0 #000000,
+    inset -1px -1px 0 #404040;
+}
+
+.blackKey:active {
+  background: #2a2a2a;
+  box-shadow: 
+    inset 1px 1px 0 #000000,
+    inset -1px -1px 0 #404040;
+}
+
+.keyLabel {
+  position: absolute;
+  bottom: 0.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.625rem;
+  font-weight: bold;
+  color: #808080;
+  pointer-events: none;
+  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.blackKey .keyLabel {
+  color: #FFFFFF;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
+}
+
+.whiteKey.keyPressed .keyLabel,
+.blackKey.keyPressed .keyLabel {
+  color: #000000;
+  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.5);
+}

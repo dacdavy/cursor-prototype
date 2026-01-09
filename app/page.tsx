@@ -77,6 +77,11 @@ export default function Home() {
       description: 'An interactive button that creates a colorful confetti explosion',
       path: '/prototypes/confetti-button'
     },
+    {
+      title: 'Old Mac Piano',
+      description: 'A digital piano with classic Mac OS 7-9 styling and keyboard support',
+      path: '/prototypes/old-mac-piano'
+    },
     // Add your new prototypes here like this:
     // {
     //   title: 'Your new prototype',
