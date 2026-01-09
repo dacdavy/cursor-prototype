@@ -10,6 +10,7 @@
   align-items: center;
   justify-content: center;
   font-family: 'Chicago', 'Geneva', 'Monaco', monospace;
+  position: relative;
 }
 
 .backButton {
@@ -29,6 +30,7 @@
   font-size: 0.875rem;
   cursor: pointer;
   user-select: none;
+  z-index: 10;
 }
 
 .backButton:active {
@@ -38,10 +40,189 @@
     inset -1px -1px 0 #FFFFFF;
 }
 
-.window {
+.windowsContainer {
+  display: flex;
+  gap: 24px;
+  align-items: stretch;
   width: 100%;
+  max-width: 1200px;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.settingsGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  flex-shrink: 0;
+}
+
+.settingsWindow {
+  width: 300px;
+  background: transparent;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.settingsContainer {
+  position: relative;
+  background: transparent;
+  border: 2px solid;
+  border-color: #808080 #FFFFFF #FFFFFF #808080;
+  box-shadow: 
+    inset 1px 1px 0 #000000,
+    inset -1px -1px 0 #FFFFFF;
+  padding: 24px;
+  border-radius: 12px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.settingsPanel {
+  padding: 0;
+}
+
+.settingsRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.settingsRow:last-child {
+  margin-bottom: 0;
+}
+
+.settingsLabel {
+  font-size: 0.75rem;
+  color: #000000;
+  font-weight: bold;
+  font-family: 'Chicago', 'Geneva', 'Monaco', monospace;
+}
+
+.settingsControlGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.settingsSelect {
+  flex: 1;
+  padding: 0.25rem 0.5rem;
+  background: #FFFFFF;
+  border: 2px solid;
+  border-color: #808080 #FFFFFF #FFFFFF #808080;
+  box-shadow: 
+    inset 1px 1px 0 #000000,
+    inset -1px -1px 0 #FFFFFF;
+  font-family: 'Chicago', 'Geneva', 'Monaco', monospace;
+  font-size: 0.75rem;
+  color: #000000;
+  cursor: pointer;
+}
+
+.settingsSelect:focus {
+  outline: none;
+}
+
+.settingsSlider {
+  flex: 1;
+  height: 4px;
+  background: #D4D4C4;
+  border: 1px solid #808080;
+  outline: none;
+  cursor: pointer;
+}
+
+.settingsSlider::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  background: #E6E6D4;
+  border: 2px solid;
+  border-color: #FFFFFF #808080 #808080 #FFFFFF;
+  box-shadow: 
+    inset -1px -1px 0 #000000,
+    inset 1px 1px 0 #FFFFFF;
+  cursor: pointer;
+}
+
+.settingsSlider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  background: #E6E6D4;
+  border: 2px solid;
+  border-color: #FFFFFF #808080 #808080 #FFFFFF;
+  box-shadow: 
+    inset -1px -1px 0 #000000,
+    inset 1px 1px 0 #FFFFFF;
+  cursor: pointer;
+}
+
+.settingsValue {
+  font-size: 0.75rem;
+  color: #000000;
+  min-width: 45px;
+  text-align: right;
+  font-family: 'Chicago', 'Geneva', 'Monaco', monospace;
+}
+
+.settingsValueDisplay {
+  font-size: 0.875rem;
+  color: #000000;
+  font-weight: bold;
+  min-width: 50px;
+  text-align: center;
+  padding: 0.25rem 0.5rem;
+  background: #FFFFFF;
+  border: 2px solid;
+  border-color: #808080 #FFFFFF #FFFFFF #808080;
+  box-shadow: 
+    inset 1px 1px 0 #000000,
+    inset -1px -1px 0 #FFFFFF;
+  font-family: 'Chicago', 'Geneva', 'Monaco', monospace;
+  flex-shrink: 0;
+}
+
+.playButton {
+  width: 100%;
+  padding: 0.5rem 1rem;
+  background: #E6E6D4;
+  border: 2px solid;
+  border-color: #FFFFFF #808080 #808080 #FFFFFF;
+  box-shadow: 
+    inset -1px -1px 0 #000000,
+    inset 1px 1px 0 #FFFFFF;
+  color: #000000;
+  font-family: 'Chicago', 'Geneva', 'Monaco', monospace;
+  font-size: 0.875rem;
+  font-weight: bold;
+  cursor: pointer;
+  user-select: none;
+}
+
+.playButton:active {
+  border-color: #808080 #FFFFFF #FFFFFF #808080;
+  box-shadow: 
+    inset 1px 1px 0 #000000,
+    inset -1px -1px 0 #FFFFFF;
+}
+
+.playButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.window {
+  flex: 1;
   max-width: 900px;
   background: transparent;
+  display: flex;
+  flex-direction: column;
 }
 
 .windowBar {
@@ -96,8 +277,10 @@
 
 .windowContent {
   background: transparent;
-  padding: 1.5rem;
-  min-height: 400px;
+  padding: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 .pianoContainer {
@@ -108,8 +291,38 @@
   box-shadow: 
     inset 1px 1px 0 #000000,
     inset -1px -1px 0 #FFFFFF;
-  padding: 1.5rem;
+  padding: 24px;
   border-radius: 12px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.visualizationLayer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 1;
+  width: 100vw;
+  height: 100vh;
+}
+
+.visualizationParticle {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid;
+  border-color: rgba(128, 128, 128, 0.5);
+  box-shadow: 
+    0 0 15px rgba(0, 0, 0, 0.4),
+    inset 0 0 15px rgba(255, 255, 255, 0.3);
+  transition: opacity 0.05s linear, transform 0.05s linear;
+  filter: blur(1px);
 }
 
 .pianoKeys {
@@ -117,11 +330,13 @@
   gap: 0;
   position: relative;
   z-index: 1;
+  flex: 1;
+  min-height: 0;
 }
 
 .whiteKey {
   flex: 1;
-  height: 200px;
+  height: 100%;
   background: #FFFFFF;
   border: 1px solid #808080;
   border-right: none;
@@ -165,10 +380,10 @@
 
 .blackKeysContainer {
   position: absolute;
-  top: 1.5rem;
-  left: 1.5rem;
-  right: 1.5rem;
-  height: 120px;
+  top: 24px;
+  left: 24px;
+  right: 24px;
+  height: 60%;
   z-index: 2;
   pointer-events: none;
 }
@@ -176,7 +391,7 @@
 .blackKey {
   position: absolute;
   width: 30px;
-  height: 120px;
+  height: 100%;
   background: #000000;
   border: 1px solid #000000;
   cursor: pointer;
