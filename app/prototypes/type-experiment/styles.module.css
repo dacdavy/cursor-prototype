@@ -1,0 +1,367 @@
+/* Import Roboto font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap');
+
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  font-family: 'Roboto', sans-serif;
+}
+
+.controls {
+  position: fixed;
+  top: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+}
+
+.input {
+  padding: 1rem 2rem;
+  font-size: 1.2rem;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  backdrop-filter: blur(10px);
+  outline: none;
+  text-align: center;
+  min-width: 300px;
+  font-family: 'Roboto', sans-serif;
+  transition: all 0.3s ease;
+}
+
+.input:focus {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.styleInfo {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  padding: 0.8rem 1.5rem;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.infoText {
+  color: white;
+  font-weight: 600;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8rem 2rem 4rem;
+}
+
+.multiWordDisplay {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 20px;
+  justify-content: center;
+  align-items: center;
+  max-width: 90vw;
+}
+
+.wordWrapper {
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 400;
+  text-align: center;
+  transition: all 0.5s ease;
+  font-family: 'Roboto', sans-serif;
+  display: inline-block;
+  position: relative;
+}
+
+/* Style 1: 3D Text - Hot Pink */
+.text3d {
+  color: #ff1493;
+  text-shadow: 
+    0 1px 0 #ff69b4,
+    0 2px 0 #ff1493,
+    0 3px 0 #db0f7d,
+    0 4px 0 #c20e6f,
+    0 5px 0 #a80c61,
+    0 6px 1px rgba(255,20,147,.3),
+    0 0 10px rgba(255,20,147,.5),
+    0 1px 3px rgba(255,20,147,.4),
+    0 3px 5px rgba(255,20,147,.3),
+    0 5px 10px rgba(255,20,147,.25),
+    0 10px 10px rgba(255,20,147,.2),
+    0 20px 20px rgba(255,20,147,.15);
+  transform: perspective(500px) rotateX(10deg);
+  line-height: 120px;
+}
+
+/* Style 2: Neon Glow - Electric Cyan */
+.neonText {
+  color: #00ffff;
+  text-shadow:
+    0 0 7px #00ffff,
+    0 0 10px #00ffff,
+    0 0 21px #00ffff,
+    0 0 42px #00e5ff,
+    0 0 82px #00b8d4,
+    0 0 92px #0097a7,
+    0 0 102px #00838f,
+    0 0 151px #006064;
+  animation: flicker 1.5s infinite alternate;
+}
+
+@keyframes flicker {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% {
+    text-shadow:
+      0 0 7px #00ffff,
+      0 0 10px #00ffff,
+      0 0 21px #00ffff,
+      0 0 42px #00e5ff,
+      0 0 82px #00b8d4,
+      0 0 92px #0097a7,
+      0 0 102px #00838f,
+      0 0 151px #006064;
+  }
+  20%, 24%, 55% {
+    text-shadow: none;
+  }
+}
+
+/* Style 3: Skeuomorphic - Lime Green */
+.skeuomorphicText {
+  color: #00ff00;
+  background: linear-gradient(145deg, #00ff00, #7fff00);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(2px 2px 0px rgba(0, 255, 0, 0.5))
+          drop-shadow(-1px -1px 0px rgba(127, 255, 0, 0.8));
+  text-shadow: 
+    2px 2px 4px rgba(0, 255, 0, 0.5),
+    -1px -1px 2px rgba(127, 255, 0, 0.8);
+}
+
+/* Style 4: Flat Design - Electric Blue */
+.flatText {
+  color: #00bfff;
+  font-weight: 400;
+  text-shadow: none;
+  position: relative;
+}
+
+.flatText::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  z-index: -1;
+  color: #0080ff;
+}
+
+/* Style 5: Retro Wave - Pink Purple Blue */
+.retroWaveText {
+  color: #ff00ff;
+  text-shadow: 
+    0 0 10px #ff00ff,
+    0 0 20px #ff00ff,
+    0 0 30px #ff00ff,
+    3px 3px 0 #ff1493,
+    6px 6px 0 #00ffff;
+  animation: retroPulse 2s ease-in-out infinite;
+}
+
+@keyframes retroPulse {
+  0%, 100% {
+    text-shadow: 
+      0 0 10px #ff00ff,
+      0 0 20px #ff00ff,
+      0 0 30px #ff00ff,
+      3px 3px 0 #ff1493,
+      6px 6px 0 #00ffff;
+  }
+  50% {
+    text-shadow: 
+      0 0 15px #ff00ff,
+      0 0 30px #ff00ff,
+      0 0 45px #ff00ff,
+      5px 5px 0 #ff1493,
+      10px 10px 0 #00ffff;
+  }
+}
+
+/* Style 6: Glitch Effect - Red Yellow Cyan */
+.glitchText {
+  color: #ffff00;
+  position: relative;
+  animation: glitch 1s linear infinite;
+}
+
+.glitchText::before,
+.glitchText::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitchText::before {
+  color: #ff0000;
+  animation: glitchTop 0.3s linear infinite;
+  clip-path: polygon(0 0, 100% 0, 100% 33%, 0 33%);
+}
+
+.glitchText::after {
+  color: #00ffff;
+  animation: glitchBottom 0.4s linear infinite;
+  clip-path: polygon(0 67%, 100% 67%, 100% 100%, 0 100%);
+}
+
+@keyframes glitchTop {
+  0%, 100% { transform: translate(0); }
+  20% { transform: translate(-3px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(3px, 1px); }
+  80% { transform: translate(2px, -1px); }
+}
+
+@keyframes glitchBottom {
+  0%, 100% { transform: translate(0); }
+  20% { transform: translate(3px, -2px); }
+  40% { transform: translate(-2px, 2px); }
+  60% { transform: translate(-3px, -1px); }
+  80% { transform: translate(2px, 1px); }
+}
+
+@keyframes glitch {
+  0%, 100% { transform: translate(0); }
+  33% { transform: translate(-2px, 0); }
+  66% { transform: translate(2px, 0); }
+}
+
+/* Style 7: Gradient Pop - Rainbow */
+.gradientText {
+  background: linear-gradient(
+    45deg,
+    #ff0000,
+    #ff7f00,
+    #ffff00,
+    #00ff00,
+    #0000ff,
+    #8b00ff,
+    #ff00ff
+  );
+  background-size: 300% 300%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientShift 3s ease infinite;
+  filter: drop-shadow(0 0 20px rgba(255, 0, 255, 0.6));
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Style 8: Engraved - Orange */
+.engravedText {
+  color: #ff6600;
+  background: #ff8800;
+  background-clip: text;
+  -webkit-background-clip: text;
+  text-shadow: 
+    0 1px 1px rgba(255, 200, 0, 0.5),
+    0 -1px 1px rgba(255, 100, 0, 0.7);
+}
+
+/* Style 9: Glass Morphism - Purple Pink */
+.glassMorphismText {
+  color: #da70d6;
+  background: linear-gradient(
+    135deg,
+    rgba(218, 112, 214, 0.3),
+    rgba(255, 105, 180, 0.3)
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  text-shadow: 
+    0 8px 32px 0 rgba(218, 112, 214, 0.5),
+    0 0 40px rgba(255, 105, 180, 0.6);
+  filter: drop-shadow(0 8px 32px rgba(218, 112, 214, 0.5));
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 105, 180, 0.3);
+}
+
+/* Style Grid */
+.styleGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.gridTitle {
+  grid-column: 1 / -1;
+  color: white;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.styleInfo {
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: white;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+  text-align: center;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .wordWrapper {
+    font-size: clamp(2rem, 7vw, 4rem);
+  }
+  
+  .multiWordDisplay {
+    gap: 1rem;
+    padding: 1rem;
+  }
+  
+  .controls {
+    top: 1rem;
+  }
+  
+  .input {
+    min-width: 200px;
+    font-size: 1rem;
+  }
+  
+  .main {
+    padding: 6rem 1rem 2rem;
+  }
+  
+  .styleGrid {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    padding: 1rem;
+  }
+}

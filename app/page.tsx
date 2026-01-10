@@ -82,6 +82,11 @@ export default function Home() {
       description: 'A digital piano with classic Mac OS 7-9 styling and keyboard support',
       path: '/prototypes/old-mac-piano'
     },
+    {
+      title: 'Type Experiment',
+      description: 'Each word you type gets a random CSS typography style',
+      path: '/prototypes/type-experiment'
+    },
     // Add your new prototypes here like this:
     // {
     //   title: 'Your new prototype',
